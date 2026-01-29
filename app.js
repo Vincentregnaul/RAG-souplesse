@@ -242,9 +242,24 @@ class FlexFlowChat {
         indicator.id = 'typingIndicator';
         indicator.innerHTML = `
             <div class="typing-bubble">
-                <div class="typing-dot"></div>
-                <div class="typing-dot"></div>
-                <div class="typing-dot"></div>
+                <div class="typing-header">
+                    <svg class="typing-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 6v6l4 2"/>
+                    </svg>
+                    <div>
+                        <div class="typing-text">Analyse en cours...</div>
+                        <div class="typing-subtext">Je réfléchis pour vous créer une réponse de qualité</div>
+                    </div>
+                </div>
+                <div class="typing-progress">
+                    <div class="typing-progress-bar"></div>
+                </div>
+                <div class="typing-dots">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
             </div>
         `;
         this.messagesContainer.appendChild(indicator);
