@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlexFlow — Assistant Souplesse & Flexibilité</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background-layer">
+        <svg class="flow-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+            <defs>
+                <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#E8F5E9;stop-opacity:0.6" />
+                    <stop offset="100%" style="stop-color:#FFF8E7;stop-opacity:0.4" />
+                </linearGradient>
+                <linearGradient id="gradient2" x1="100%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" style="stop-color:#FFECB3;stop-opacity:0.3" />
+                    <stop offset="100%" style="stop-color:#C8E6C9;stop-opacity:0.5" />
+                </linearGradient>
+                <linearGradient id="gradient3" x1="50%" y1="0%" x2="50%" y2="100%">
+                    <stop offset="0%" style="stop-color:#F3E5F5;stop-opacity:0.2" />
+                    <stop offset="100%" style="stop-color:#E8F5E9;stop-opacity:0.4" />
+                </linearGradient>
+            </defs>
+            <path class="flow-path flow-1" fill="url(#gradient1)" d="M0,300 C150,200 350,400 500,300 C650,200 750,350 900,300 C1050,250 1200,400 1440,350 L1440,900 L0,900 Z"/>
+            <path class="flow-path flow-2" fill="url(#gradient2)" d="M0,500 C200,400 400,550 600,480 C800,410 1000,550 1200,500 C1350,460 1400,520 1440,500 L1440,900 L0,900 Z"/>
+            <path class="flow-path flow-3" fill="url(#gradient3)" d="M0,650 C180,600 380,700 580,650 C780,600 980,720 1180,680 C1320,650 1400,690 1440,670 L1440,900 L0,900 Z"/>
+        </svg>
+        <div class="grain-overlay"></div>
+    </div>
+
+    <div class="chat-container">
+        <!-- Header -->
+        <header class="chat-header">
+            <div class="header-content">
+                <div class="logo-group">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path class="logo-path" d="M20 5 C10 10, 5 20, 10 30 C15 35, 25 35, 30 30 C35 20, 30 10, 20 5" stroke="currentColor" stroke-width="2" fill="none"/>
+                            <circle class="logo-dot" cx="20" cy="20" r="3" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-title">FlexFlow</span>
+                        <span class="logo-subtitle">Souplesse & Flexibilité</span>
+                    </div>
+                </div>
+                <button class="new-chat-btn" id="newChatBtn" title="Nouvelle conversation">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                    <span>Nouveau</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Messages Container -->
+        <main class="messages-container" id="messagesContainer">
+            <div class="welcome-section">
+                <div class="welcome-visual">
+                    <svg class="welcome-svg" viewBox="0 0 200 200" fill="none">
+                        <circle class="breath-circle breath-1" cx="100" cy="100" r="80" stroke="#A5D6A7" stroke-width="1" fill="none" opacity="0.3"/>
+                        <circle class="breath-circle breath-2" cx="100" cy="100" r="60" stroke="#81C784" stroke-width="1" fill="none" opacity="0.5"/>
+                        <circle class="breath-circle breath-3" cx="100" cy="100" r="40" stroke="#66BB6A" stroke-width="1.5" fill="none" opacity="0.7"/>
+                        <path class="yoga-pose" d="M100 60 Q85 90 80 120 M100 60 Q115 90 120 120 M80 120 Q90 125 100 120 Q110 125 120 120" stroke="#5D8A5E" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h2 class="welcome-title">Bienvenue dans votre espace bien-être</h2>
+                <p class="welcome-text">
+                    Je suis votre guide personnel pour améliorer votre souplesse et votre mobilité.
+                    Posez-moi vos questions sur les étirements, les exercices de flexibilité,
+                    ou comment prendre soin de votre corps au quotidien.
+                </p>
+                <div class="suggestions">
+                    <button class="suggestion-chip" data-message="Comment améliorer ma souplesse du dos ?">
+                        <span class="chip-icon">🌿</span>
+                        Souplesse du dos
+                    </button>
+                    <button class="suggestion-chip" data-message="Quels étirements faire le matin au réveil ?">
+                        <span class="chip-icon">☀️</span>
+                        Routine matinale
+                    </button>
+                    <button class="suggestion-chip" data-message="Comment assouplir mes hanches pour le grand écart ?">
+                        <span class="chip-icon">🧘</span>
+                        Flexibilité hanches
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Input Area -->
+        <footer class="input-area">
+            <div class="input-wrapper">
+                <div class="input-glow"></div>
+                <textarea
+                    id="messageInput"
+                    placeholder="Posez votre question sur la souplesse..."
+                    rows="1"
+                    maxlength="2000"
+                ></textarea>
+                <button class="send-btn" id="sendBtn" disabled>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="input-footer">
+                <span class="char-count" id="charCount">0 / 2000</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Error Toast -->
+    <div class="toast" id="errorToast">
+        <div class="toast-content">
+            <span class="toast-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 8v4M12 16h.01"/>
+                </svg>
+            </span>
+            <span class="toast-message" id="toastMessage"></span>
+        </div>
+        <button class="toast-close" id="toastClose">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+        </button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
